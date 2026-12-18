@@ -1,13 +1,10 @@
-# Proposal
-
 ## Why
 
-Borrowers that keep a work past its return date hold up the museum's own plans for it. The museum charges a fee for each day of delay, and the amount must be calculated the same way every time, without staff counting days by hand.
+The client explained that a late return costs the borrower 100 euros per day. Mistakes with dates are one of the problems she wants to avoid, so the fee should be calculated from the recorded dates.
 
 ## What Changes
 
-- When the return of a work is registered after the loan's return date, the system calculates a late fee of one hundred euros per day of delay and records it with the loan.
-- A work returned on or before its return date has no fee.
+- The system calculates the late return fee for each loan.
 
 ## Capabilities
 
@@ -17,10 +14,19 @@ None.
 
 ### Modified Capabilities
 
-- `loan-return-inspection`: adds a requirement that calculates the late fee when a work is returned after its return date. The request named this capability `loan-return`; no capability has that name, and `loan-return-inspection` is the one that registers the return of a work.
+- `loan-return-inspection`: new requirement for the late fee.
 
 ## Impact
 
-- Uses the return date of the loan, which an approved extension can move (`loan-extensions`).
-- The fee is only calculated and recorded; invoicing and collecting it are outside the system as specified so far.
-- `design.md` records how this change reads the points that can be taken in more than one way (decisions D1 to D4).
+Uses the return date of the loan, which can change through an approved extension (`loan-extensions`).
+
+## Assumptions
+
+- The fee is the same for every work. The client was asked if it depends on the work's value and answered only with the fee.
+- The system calculates the amount automatically, as a consequence of the client's wish to reduce mistakes with dates. She did not confirm it.
+
+## Open Questions
+
+- Is the fee the same for a cheap work and a very valuable one?
+- Does the loan stay open until the fee is paid? (Not answered.)
+- Does the fee count from the original return date or from an extended one? Assumed the current return date of the loan.

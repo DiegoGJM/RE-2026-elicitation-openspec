@@ -1,14 +1,12 @@
-# Proposal
-
 ## Why
 
-The access rules written after the first interview left out the museum's director, did not say that borrowers have no access, and, read literally, would stop curators and the conservator from recording their reviews of a loan.
+In the second interview the client said that borrowers cannot send requests in the system (they send an email to the registrar's office), and that the director and the curators should be able to see loans in the system. The first specification did not include the director and left borrowers open.
 
 ## What Changes
 
-- The director can sign in and view loans, read-only.
-- Borrowers cannot sign in, even if they have dealt with the museum before.
-- Recording a curator's review or a conservator's review is not a change to loan documents, so curators and the conservator can do it.
+- The director can sign in and view loans.
+- Borrowers cannot sign in.
+- Curators and the conservator can record their reviews without being able to change loan documents.
 
 ## Capabilities
 
@@ -18,10 +16,18 @@ None.
 
 ### Modified Capabilities
 
-- `access-control`: "Only museum users can sign in" adds the director and refuses borrowers; "Only the registrar's office changes loan documents" states that reviews are not changes to documents; "Non-registrars can read loan information" adds the director.
+- `access-control`: who can sign in and who can view.
 
 ## Impact
 
-- Settles the conflict noted in the pending change `add-loan-reviews` (its design D4); that change no longer needs to touch `access-control`.
-- Does not settle the conflict noted in `update-loan-documents` (its design D3): the scenario "Registrar edits a document" is kept as it is, because this request does not change it.
-- The Purpose of `access-control` does not mention the director. A delta cannot change a Purpose, so it must be edited in `openspec/specs/access-control/spec.md` after archiving.
+Applies to all other capabilities.
+
+## Assumptions
+
+- Recording a curator's agreement or the conservator's check is a review, not a change to loan documents, so the rule that only the registrar's office changes documents is kept.
+- Borrowers have no access: the client said requests are sent by email to the registrar's office.
+
+## Open Questions
+
+- Can curators see all loans or only those of their works? The client said only that curators and the director should be able to see loans.
+- Does the museum's website also receive requests? The client mentioned it once.

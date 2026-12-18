@@ -1,14 +1,12 @@
-# Proposal
-
 ## Why
 
-The head of the registrar's office should not decide on a loan alone. A curator must agree with how long the work will be away and when it comes back, and the conservator must confirm that the work can travel. The head needs both opinions in front of her before approving or rejecting.
+Besides the head of the registrar's office, other people take part in the review of a loan: the curators must agree with the loan period and return date, and the conservator checks that the work can travel. The first specification did not include these steps.
 
 ## What Changes
 
-- Curators can see the loan agreement and the condition report of a request under review, and record whether they agree with the loan period and the return date.
-- The conservator records whether each requested work is fit to travel.
-- The head of the registrar's office sees both results when deciding, and cannot record a decision until both have been recorded.
+- Curators can see the loan agreement and condition report and record whether they agree with the loan period and return date.
+- The conservator records whether a work is fit to travel.
+- Both results are shown to the head of the registrar's office before she decides.
 
 ## Capabilities
 
@@ -18,10 +16,20 @@ None.
 
 ### Modified Capabilities
 
-- `loan-decisions`: adds the curator's review, the conservator's fitness-to-travel check, and the rule that the head sees both before deciding. The request named this capability `loan-approval`; no capability has that name, and `loan-decisions` is the one that covers the head's approval.
+- `loan-decisions`: two new requirements for the curators' agreement and the conservator's check.
 
 ## Impact
 
-- Curators and the conservator now record information on a loan before it is decided. `access-control` lets them view loan information "without changing it"; this change reads recording a review as adding their own opinion, not changing the loan (design D4).
-- `loan-documents` keeps a loan agreement "for each approved loan", but curators must see it before the loan is approved. This change reads it as a draft agreement kept with the request under review (design D5); `loan-documents` may need a later change to say so.
-- `design.md` records how this change reads the points that can be taken in more than one way (decisions D1 to D5).
+Adds steps before approval. Recording an agreement or a check is not a change to loan documents, so it does not conflict with `access-control`.
+
+## Assumptions
+
+- The curators' agreement and the conservator's result are opinions recorded next to the loan, not edits of loan documents.
+- When a curator disagrees, the decision stays with the head of the registrar's office, since the client answered "the head approves every loan, so that's me".
+
+## Open Questions
+
+- Is a curator's agreement needed before approval, or is it advisory?
+- What happens when the conservator says a work is not fit to travel? (Not answered.)
+- When is the loan agreement available to curators relative to approval?
+- Can the conservator record the result in the system? The client did not answer, but the check is hers.

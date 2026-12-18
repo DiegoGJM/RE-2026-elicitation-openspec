@@ -1,47 +1,45 @@
-# Spec Delta
+## RENAMED Requirements
+
+- FROM: `### Requirement: Condition report made before the work leaves`
+- TO: `### Requirement: Reference condition report for the return check`
 
 ## MODIFIED Requirements
 
+### Requirement: Reference condition report for the return check
+The system SHALL keep with each loan the condition report that the conservator uses as the reference when the work returns, together with the name of its author and the date it was written.
+
+#### Scenario: Report stored before shipment
+- **WHEN** a condition report is recorded as the reference for a loan
+- **THEN** the system stores it with its author and date
+- **AND** shows it as the reference for the check on return
+
+#### Scenario: No reference report
+- **WHEN** a work is returned and no reference condition report is stored for the loan
+- **THEN** the system shows the loan as lacking a reference for the check on return
+
 ### Requirement: Loan agreement
-The system SHALL generate the loan agreement automatically when the head of the registrar's office approves a loan, containing the barcode of the work, the borrower's name, the lender's name, the dates, the loan terms and the contact information taken from the loan request.
+The system SHALL generate the loan agreement automatically when a loan is approved, containing the barcode of the work, the borrower's name, the lender's name, the dates, the loan terms and the contact information, and SHALL keep it with the loan.
 
 #### Scenario: Record an agreement
 - **WHEN** the head of the registrar's office approves a loan
-- **THEN** the system generates its loan agreement from the data of the request and stores it with the loan
-- **AND** records the date it was generated
+- **THEN** the system generates the loan agreement from the data of the request
+- **AND** stores it with the loan with the date it was generated
 
-#### Scenario: No agreement before approval
-- **WHEN** a user opens a request that has not been approved
-- **THEN** the system shows that it has no loan agreement
-
-### Requirement: Condition report made before the work leaves
-The system SHALL keep a condition report of each work made before it leaves the museum, with its author and the date it was made, as the reference report for the check when the work returns.
-
-#### Scenario: Report stored before shipment
-- **WHEN** a condition report made before departure is recorded for a loan with its author and date
-- **THEN** the system stores it with the loan
-- **AND** shows it as the reference report for the check on return, with its author and date
-
-#### Scenario: Report without author or date
-- **WHEN** a user tries to record a condition report made before departure without its author or its date
-- **THEN** the system does not store the report
-- **AND** says which of the two is missing
+#### Scenario: Agreement cannot be generated
+- **WHEN** the data needed for the agreement is missing
+- **THEN** the system tells the user which data is missing
+- **AND** does not store an incomplete agreement
 
 ## ADDED Requirements
 
-### Requirement: Corrections by note, never by deletion
-The system SHALL let the head of the registrar's office correct a mistake in a loan document only by adding a note to it, and SHALL keep the original content of the document unchanged.
+### Requirement: Corrections by note
+The system SHALL allow the head of the registrar's office to correct a document by adding a note that says what was wrong and when it was corrected, and SHALL keep the original content.
 
-#### Scenario: Head corrects a document
-- **WHEN** the head of the registrar's office adds a correction note to a loan agreement
-- **THEN** the system stores the note with its author and date
-- **AND** shows the original agreement together with the note
+#### Scenario: Head corrects a mistake
+- **WHEN** the head of the registrar's office adds a correction note to a document
+- **THEN** the system stores the note with the date
+- **AND** keeps the earlier content of the document
 
-#### Scenario: Attempt to change or delete the original
-- **WHEN** any user tries to overwrite or delete the content of a loan document
-- **THEN** the system refuses the action
-- **AND** leaves the document as it was
-
-#### Scenario: Someone else tries to add a correction
-- **WHEN** a user who is not the head of the registrar's office tries to add a correction note to a loan document
+#### Scenario: Another user tries to correct
+- **WHEN** a curator tries to add a correction note to a loan document
 - **THEN** the system refuses the action

@@ -1,45 +1,36 @@
-# Spec Delta
-
 ## MODIFIED Requirements
 
-### Requirement: Request an extension
-The system SHALL allow a registrar's office user to register an extension request for an approved loan at any time, including after the loan's return date, stating the new return date.
-
-#### Scenario: Valid request
-- **WHEN** a user registers an extension request thirty days or more before the return date for a loan with no previous extension, asking up to three months more
-- **THEN** the system registers the request as pending the committee's decision
-
-#### Scenario: Request after the return date
-- **WHEN** a user registers an extension request five days after the loan's return date, for a loan with no previous extension, asking up to three months more
-- **THEN** the system registers the request as pending the committee's decision
-
 ### Requirement: Notice period for an extension
-The system SHALL mark as late notice an extension request received fewer than thirty days before the loan's return date, or after it, and SHALL show that mark to the committee. A late notice SHALL NOT be a reason to reject the request.
-
-#### Scenario: Request with enough notice
-- **WHEN** an extension request is received thirty days before the return date
-- **THEN** the system registers the request as pending the committee's decision
-- **AND** does not mark it as late notice
+The system SHALL accept an extension request at any time, including after the loan's return date, and SHALL mark a request received fewer than thirty days before the return date as "late notice" so that the committee sees it when it decides.
 
 #### Scenario: Request too late
 - **WHEN** an extension request is received ten days before the return date
-- **THEN** the system registers the request as pending the committee's decision
+- **THEN** the system registers it as pending the committee's decision
 - **AND** marks it as late notice
 
-#### Scenario: Committee sees the late notice
-- **WHEN** a user opens a pending extension request marked as late notice to record the committee's decision
-- **THEN** the system shows that the request was received with late notice
+#### Scenario: Request on time
+- **WHEN** an extension request is received thirty days or more before the return date
+- **THEN** the system registers it as pending the committee's decision
+- **AND** does not mark it as late notice
 
-## ADDED Requirements
+#### Scenario: Request after the return date
+- **WHEN** an extension request is received five days after the return date
+- **THEN** the system registers it as pending the committee's decision
+- **AND** marks it as late notice
 
-### Requirement: Maximum total length of a loan with its extension
-The system SHALL reject an extension request that would make the loan last more than six months in total, counted from the start date of the loan to the new return date.
+### Requirement: Maximum length of an extension
+The system SHALL reject an extension that moves the return date more than three months after the original return date, or that makes the whole loan last more than six months.
 
-#### Scenario: Extension up to six months in total
-- **WHEN** a request asks to extend by two months a loan that lasts four months
-- **THEN** the system registers the request as pending the committee's decision
+#### Scenario: Three months
+- **WHEN** a request asks for a return date exactly three months after the original one, and the whole loan stays within six months
+- **THEN** the system accepts the request for the committee's decision
 
-#### Scenario: Extension beyond six months in total
-- **WHEN** a request asks to extend by three months a loan that lasts four months
+#### Scenario: More than three months
+- **WHEN** a request asks for a return date four months after the original one
 - **THEN** the system rejects the request
-- **AND** records "loan longer than six months" as the reason
+- **AND** records "extension too long" as the reason
+
+#### Scenario: Total over six months
+- **WHEN** a request asks for two more months for a loan that already lasts five months
+- **THEN** the system rejects the request
+- **AND** records "loan period over six months" as the reason

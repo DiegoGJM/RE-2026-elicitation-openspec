@@ -1,14 +1,12 @@
-# Proposal
-
 ## Why
 
-The rules for extensions written after the first interview were stricter than how the museum works. An extension request is never turned away for arriving late; the committee is simply told that it came with short notice. What the museum does limit is the total length of a loan: no loan, with or without an extension, lasts more than six months.
+In the second interview the client repeated that a loan is never lent for more than six months, and kept giving two versions of the notice rule for extensions: "at least thirty days before the return date" and "it is fine to ask even after the return date". The first specification took only the first version. This change makes the rules for extensions and loan length consistent with everything she said.
 
 ## What Changes
 
-- **BREAKING** An extension request is accepted at any time, including after the loan's return date. A request received less than thirty days before the return date is no longer rejected: it is marked as late notice, and the committee sees that mark when it decides.
-- An extension is rejected if, with it, the loan would last more than six months in total.
-- A loan request is rejected if it asks for a loan longer than six months.
+- Extension requests are accepted at any time, including after the return date, but those received fewer than thirty days before the return date are marked as late notice for the committee.
+- No loan, including any extension, may last more than six months in total.
+- Requests for a loan longer than six months are rejected.
 
 ## Capabilities
 
@@ -18,11 +16,21 @@ None.
 
 ### Modified Capabilities
 
-- `loan-extensions`: "Request an extension" no longer requires thirty days' notice; "Notice period for an extension" marks late requests instead of rejecting them; a new requirement limits a loan with its extension to six months in total.
-- `loan-requests`: a new requirement rejects requests for a loan longer than six months.
+- `loan-extensions`: the notice rule no longer rejects late requests, and the maximum length also respects the six-month limit.
+- `loan-requests`: new maximum loan period.
 
 ## Impact
 
-- Changes the behaviour archived in session 1: late extension requests, rejected until now, reach the committee.
-- The Purpose of `loan-extensions` says that a request must arrive at least thirty days before the return date. A delta cannot change a Purpose, so it must be edited in `openspec/specs/loan-extensions/spec.md` after this change is archived.
-- Two points of the statement can be read in more than one way. `design.md` records how this change reads them (decisions D1 to D4).
+Changes the behaviour specified in `add-loan-extensions` and adds a rule to `add-loan-requests`.
+
+## Assumptions
+
+- **Notice rule.** The client's answers to questions with dates gave "thirty days before the return date" (five times), and her answers to general questions gave "even after the return date" (about ten times). Treating thirty days as the normal notice and later requests as exceptional for the committee keeps both statements. If the client says the thirty days is a hard limit, restore the previous requirement.
+- **Six months.** "We never lend a work for more than six months" is read as a limit on the total time, including an extension. The client did not answer whether the extension counts.
+
+## Open Questions
+
+- Does the six-month limit include extensions? (Not answered.)
+- What does the committee check when a request arrives late? (Not answered.)
+- Who is on the committee, how often does it meet, and is it the group that approves loans? The client said she would have to check.
+- What changes in the documents when an extension is approved? (Not answered.)
