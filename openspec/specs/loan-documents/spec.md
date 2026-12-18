@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-documents-and-history. Update Purpose after archive.
+Keeps the documents of each approved loan (loan agreement, condition reports before departure and on arrival, and insurance certificate) together, and shows when the insurance is missing, late or not valid.
 
 ## Requirements
 

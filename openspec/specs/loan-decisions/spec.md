@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-requests. Update Purpose after archive.
+Makes the head of the registrar's office decide on every loan request, records the reason for every rejection, and keeps each decision visible with its date.
 
 ## Requirements
 

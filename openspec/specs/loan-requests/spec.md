@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-requests. Update Purpose after archive.
+Lets the registrar's office register the loan requests that museums, foundations and public institutions send for works of the museum's collection, reject those that are not eligible or arrive with less than thirty days' notice, and never lose a request.
 
 ## Requirements
 

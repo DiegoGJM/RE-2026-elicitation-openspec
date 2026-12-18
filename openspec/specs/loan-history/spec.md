@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-documents-and-history. Update Purpose after archive.
+Keeps a dated history of each loan, from request to return, including its shipment, and shows at any moment whether each work is in the museum or on loan and with which borrower.
 
 ## Requirements
 

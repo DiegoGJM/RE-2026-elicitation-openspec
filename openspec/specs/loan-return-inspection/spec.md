@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-return-and-damage. Update Purpose after archive.
+Records the return of each lent work, the conservator's comparison with its condition report before departure, the borrower's damage reports and their twenty-four-hour limit, and the restoration of damaged works.
 
 ## Requirements
 

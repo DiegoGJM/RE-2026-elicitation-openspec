@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-loan-extensions. Update Purpose after archive.
+Lets a borrower keep a lent work longer, once per loan and for at most three months, when the request arrives at least thirty days before the return date and the committee approves it.
 
 ## Requirements
 
