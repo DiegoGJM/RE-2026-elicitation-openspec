@@ -26,26 +26,6 @@ The system SHALL allow the conservator to record, for each returned work, the re
 - **THEN** the system stores the differences and the date with the loan
 - **AND** shows the loan as having a possible damage
 
-### Requirement: Damage report within twenty-four hours
-The system SHALL record each damage report from the borrower with the date and time it was received, and SHALL show whether it was received within twenty-four hours of the borrower noticing the damage.
-
-#### Scenario: On time
-- **WHEN** a damage report is recorded that the borrower made within twenty-four hours of noticing the damage
-- **THEN** the system stores it with the loan
-- **AND** marks it as on time
-
-#### Scenario: Late
-- **WHEN** a damage report is recorded that the borrower made more than twenty-four hours after noticing the damage
-- **THEN** the system stores it with the loan
-- **AND** marks it as late
-
-### Requirement: Restoration of a damaged work
-The system SHALL record who restores a damaged work, as chosen by the borrower, and which insurer pays for it, namely the borrower's insurer.
-
-#### Scenario: Restorer chosen
-- **WHEN** a user records the restorer chosen by the borrower for a damaged work
-- **THEN** the system stores the restorer and the borrower's insurer in the damage record
-
 ### Requirement: Late return fee
 The system SHALL calculate a fee of one hundred euros for each day a work is returned after the loan's current return date.
 
