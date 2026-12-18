@@ -61,3 +61,15 @@ The system SHALL reject a request that reaches the museum fewer than thirty days
 - **WHEN** a request is received twenty-nine days before the exhibition opens
 - **THEN** the system rejects the request
 - **AND** records "insufficient notice" as the reason
+
+### Requirement: Maximum loan period
+The system SHALL reject a loan request whose loan period is longer than six months.
+
+#### Scenario: Exactly six months
+- **WHEN** a request is registered for a loan of six months
+- **THEN** the system accepts the request for review
+
+#### Scenario: Longer than six months
+- **WHEN** a request is registered for a loan of six months and one day
+- **THEN** the system rejects the request
+- **AND** records "loan period over six months" as the reason
