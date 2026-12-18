@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lets the registrar's office register the loan requests that museums, foundations and public institutions send for works of the museum's collection, reject those that are not eligible or arrive with less than thirty days' notice, and never lose a request.
+Lets the registrar's office register the loan requests that museums, foundations and public institutions send for works of the museum's collection, reject those that are not eligible, arrive with less than thirty days' notice or ask for more than six months, and never lose a request.
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Makes the head of the registrar's office decide on every loan request, records the reason for every rejection, and keeps each decision visible with its date.
+Makes the head of the registrar's office decide on every loan request after seeing the curators' agreement and the conservator's fitness-to-travel check, never approving two overlapping loans of the same work, and keeps each decision visible with its date and, for a rejection, its reason.
 
 ## Requirements
 

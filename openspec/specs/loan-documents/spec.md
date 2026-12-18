@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Keeps the documents of each approved loan (loan agreement, condition reports before departure and on arrival, and insurance certificate) together, and shows when the insurance is missing, late or not valid.
+Keeps the documents of each approved loan together: the loan agreement generated on approval, the reference condition report for the return check, the borrower's report on arrival and the insurance certificate; shows when the insurance is missing, late or not valid; and corrects documents only by notes that keep the original.
 
 ## Requirements
 
