@@ -1,13 +1,12 @@
-# Proposal
-
 ## Why
 
-The twenty-four-hour deadline for damage reports and the restoration of a damaged work are specified twice: in `loan-damage` and in `loan-return-inspection`. Two versions of the same rule can drift apart and leave readers unsure which one holds.
+The rules about damage reports and restoration are written twice: in `loan-damage` and in `loan-return-inspection`. They say almost the same thing with small differences (the twenty-four hours start when the borrower "discovers" the damage in one and "notices" it in the other), so a future change to one could leave the other out of date.
 
 ## What Changes
 
-- The requirements "Damage report within twenty-four hours" and "Restoration of a damaged work" are removed from `loan-return-inspection`.
-- `loan-damage` keeps its own versions, "Damage must be reported within twenty-four hours" and "The restoration of a damaged work is recorded", unchanged. They already cover everything the removed requirements said.
+- Remove from `loan-return-inspection` the requirements "Damage report within twenty-four hours" and "Restoration of a damaged work".
+- Keep these rules only in `loan-damage`, which is the more complete version: it records the moment of discovery and the moment of reporting, and covers damage found on return that the borrower did not report.
+- The rest of `loan-return-inspection` (registering the return, the conservator's check and the late fee) stays as it is.
 
 ## Capabilities
 
@@ -17,12 +16,16 @@ None.
 
 ### Modified Capabilities
 
-- `loan-return-inspection`: two requirements removed, now specified only in `loan-damage`.
+- `loan-return-inspection`: two requirements are removed because `loan-damage` already specifies them.
 
 ## Impact
 
-- No behaviour is lost:
-  - The removed deadline requirement records the date and time a report was received and marks it on time or late. `loan-damage` records the moments of discovery and receipt and marks late reports, with scenarios at 20, 24 and 30 hours.
-  - The removed restoration requirement records the restorer chosen by the borrower and the borrower's insurer. `loan-damage` records the same, and also refuses a restoration for a work with no damage recorded.
-- The Purpose of `loan-return-inspection` mentions damage reports and restoration. A delta cannot change a Purpose, so it must be edited in `openspec/specs/loan-return-inspection/spec.md` after archiving.
-- The pending changes `add-late-fee` and `update-loan-documents` touch other requirements of `loan-return-inspection` and are not affected.
+No change in behaviour: everything the removed requirements said is still required by `loan-damage`. The purpose text of `loan-return-inspection` still mentions damage reports and is not changed by this delta.
+
+## Assumptions
+
+- `loan-damage` is the version to keep because it is more detailed, not because the client preferred it.
+
+## Open Questions
+
+- The client never said from when the twenty-four hours are counted. `loan-damage` assumes the moment the borrower discovers the damage.

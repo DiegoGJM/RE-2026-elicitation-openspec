@@ -1,11 +1,9 @@
-# Spec Delta
-
 ## REMOVED Requirements
 
 ### Requirement: Damage report within twenty-four hours
-**Reason**: Duplicates "Damage must be reported within twenty-four hours" in `loan-damage`, which specifies the same deadline in more detail.
-**Migration**: Use the requirement "Damage must be reported within twenty-four hours" in `loan-damage`.
+**Reason**: Duplicated by the requirement "Damage must be reported within twenty-four hours" in `loan-damage`, which also records the moment of discovery and the moment of the report.
+**Migration**: Use `loan-damage`.
 
 ### Requirement: Restoration of a damaged work
-**Reason**: Duplicates "The restoration of a damaged work is recorded" in `loan-damage`, which records the same restorer and insurer.
-**Migration**: Use the requirement "The restoration of a damaged work is recorded" in `loan-damage`.
+**Reason**: Duplicated by the requirement "The restoration of a damaged work is recorded" in `loan-damage`.
+**Migration**: Use `loan-damage`.
