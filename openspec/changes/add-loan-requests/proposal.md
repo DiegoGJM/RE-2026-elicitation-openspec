@@ -1,28 +1,35 @@
-# Proposal
-
 ## Why
 
-Other museums, foundations and public institutions ask the museum to lend works from its collection for their exhibitions. The registrar's office needs one place to record these requests, turn away the ones that arrive too late, and have its head approve or reject the rest, recording the reason for every rejection.
+The registrar's office of the Riverside Regional Museum manages loan requests with email and paper files. Requests get lost and paperwork is misplaced, which delays answers and causes mistakes with dates. The museum wants every request recorded, checked against its lending rules and answered faster before the loan season starts in September.
 
 ## What Changes
 
-- Staff of the registrar's office can register a loan request. A request comes from a museum, a foundation or a public institution and asks for one or more works of the collection: paintings, sculptures, drawings or installations.
-- The request records when it reached the museum and when the exhibition opens. If it arrived less than thirty days before the opening, the system rejects it automatically.
-- The head of the registrar's office approves or rejects each request that is still pending. Every rejection must state its reason.
+- Staff of the registrar's office can register a loan request from a borrower.
+- The system checks each request against the museum's lending rules: who can borrow, which works can be lent, and the minimum notice before the exhibition opens.
+- The head of the registrar's office approves or rejects every loan, and a rejection always has a reason.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `loan-requests`: registering incoming loan requests, including who is asking, which works they want, and the thirty-day rule that rejects late requests.
-- `loan-decisions`: the head of the registrar's office approving or rejecting a pending loan request, with a stated reason for each rejection.
+- `loan-requests`: registering, validating and keeping track of loan requests.
+- `loan-approval`: the decision on each request (approve or reject) and its reason.
 
 ### Modified Capabilities
 
-None. This is the first change in the project.
+None. This is a greenfield project.
 
 ## Impact
 
-- This is a new system. There is no existing code, API or specification to change.
-- Users: staff of the registrar's office, who register requests, and the head of the registrar's office, who decides on them.
-- The statement of the problem leaves several points open. `design.md` records how this change reads each one (decisions D1 to D6); they should be confirmed with the head of the registrar's office.
+No existing specifications or code. Later changes build on these capabilities (documents, history, extensions, return and access control).
+
+## Assumptions
+
+- Staff of the registrar's office register requests on behalf of borrowers, because the client did not say whether borrowers can use the system themselves.
+- The "dates" of a request include the exhibition opening date at the borrowing museum, since the notice rule depends on it.
+
+## Open Questions
+
+- Reviewing a request takes about sixty days, yet requests are accepted until thirty days before the opening. How do these two figures fit together?
+- Which "required conditions" can a borrower fail to meet, besides missing information and an ineligible work?
+- Can borrowers submit requests themselves?

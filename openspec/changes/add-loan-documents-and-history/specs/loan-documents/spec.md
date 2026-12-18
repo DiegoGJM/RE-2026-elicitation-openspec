@@ -1,40 +1,49 @@
-# Spec Delta
-
-## Purpose
-
-Keeps together the documents of each loan (its loan agreement, its condition reports and its insurance certificate) so that the registrar's office finds them all in one place.
-
 ## ADDED Requirements
 
-### Requirement: Each loan keeps its documents in one place
-The system SHALL keep, for each loan, its loan agreement, its condition reports and its insurance certificate, and SHALL show all of them together when a loan is consulted.
+### Requirement: Loan agreement
+The system SHALL keep a loan agreement for each approved loan, containing the barcode of the work, the borrower's name, the lender's name, the dates, the loan terms and the contact information.
 
-#### Scenario: Consulting the documents of a loan
-- **WHEN** a member of the registrar's office staff consults a loan that has a loan agreement, two condition reports and an insurance certificate
-- **THEN** the system shows those four documents together, each labelled with its kind
+#### Scenario: Record an agreement
+- **WHEN** a registrar's office user records the loan agreement of an approved loan
+- **THEN** the system stores it with the loan
+- **AND** records the date it was stored
 
-#### Scenario: Loan with documents still missing
-- **WHEN** a member of the registrar's office staff consults a loan that has no insurance certificate yet
-- **THEN** the system shows the documents the loan has and shows that the insurance certificate is missing
+### Requirement: Condition report made before the work leaves
+The system SHALL keep a condition report of each work made before it leaves the museum, so that it can be compared with the work when it returns.
 
-### Requirement: Staff attach documents to a loan
-The system SHALL allow staff of the registrar's office to attach a document to a loan, stating whether it is the loan agreement, a condition report or the insurance certificate.
+#### Scenario: Report stored before shipment
+- **WHEN** a condition report made before departure is recorded for a loan
+- **THEN** the system stores it with the loan
+- **AND** shows it as the reference for the check on return
 
-#### Scenario: Attaching a document
-- **WHEN** a member of the registrar's office staff attaches a document to a loan and states that it is the loan agreement
-- **THEN** the system keeps the document with that loan as its loan agreement
+### Requirement: Condition report at the borrower's venue
+The system SHALL keep the condition report that the borrower writes, with photographs, when the work arrives.
 
-#### Scenario: Attaching a document without its kind
-- **WHEN** a member of the registrar's office staff tries to attach a document without stating its kind
-- **THEN** the system does not attach it and asks for its kind
+#### Scenario: Borrower report received
+- **WHEN** the borrower's arrival report with photographs is recorded
+- **THEN** the system stores the report and the photographs with the loan
+- **AND** records the date the report was received
 
-### Requirement: A loan has one agreement and one insurance certificate, and any number of condition reports
-The system SHALL keep at most one loan agreement and at most one insurance certificate for each loan, and SHALL keep every condition report attached to it.
+### Requirement: Insurance certificate
+The system SHALL record the insurance certificate that the borrower sends within one week after the work arrives, and whether it names the museum as beneficiary.
 
-#### Scenario: Adding another condition report
-- **WHEN** a member of the registrar's office staff attaches a condition report to a loan that already has one
-- **THEN** the system keeps both condition reports with the loan
+#### Scenario: Certificate on time
+- **WHEN** the certificate is recorded within seven days after the work arrived and names the museum as beneficiary
+- **THEN** the system stores it with the loan
+- **AND** marks the insurance of the loan as complete
 
-#### Scenario: Attaching a second loan agreement
-- **WHEN** a member of the registrar's office staff tries to attach a loan agreement to a loan that already has one
-- **THEN** the system does not attach it and says that the loan already has a loan agreement
+#### Scenario: Wrong beneficiary
+- **WHEN** a certificate is recorded that does not name the museum as beneficiary
+- **THEN** the system marks the insurance of the loan as not valid
+- **AND** shows the loan to registrar's office users as needing action
+
+#### Scenario: Certificate late
+- **WHEN** seven days have passed since the work arrived and no certificate is recorded
+- **THEN** the system shows the loan as overdue for insurance
+
+### Requirement: All documents of a loan in one place
+The system SHALL show the request, the loan agreement, the condition reports and the insurance certificate of a loan together on one screen.
+
+#### Scenario: Find the paperwork
+- **WHEN** a user opens a loan
+- **THEN** the system lists every document stored for that loan with its date

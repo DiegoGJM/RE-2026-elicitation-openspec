@@ -1,43 +1,32 @@
-# Spec Delta
-
-## Purpose
-
-Lets the head of the registrar's office decide whether the museum lends the works asked for in each pending loan request, and keeps the reason for every rejection.
-
 ## ADDED Requirements
 
-### Requirement: Head of the registrar's office approves loan requests
-The system SHALL allow the head of the registrar's office to approve a loan request that is pending a decision.
+### Requirement: Head of the registrar's office approves every loan
+The system SHALL require the approval of the head of the registrar's office before a loan can go ahead.
 
-#### Scenario: Head approves a pending request
-- **WHEN** the head of the registrar's office approves a request that is pending a decision
-- **THEN** the system records the request as approved
+#### Scenario: Head approves
+- **WHEN** the head of the registrar's office approves a request under review
+- **THEN** the system marks the request as an approved loan
+- **AND** records the approval date
 
-### Requirement: Head of the registrar's office rejects loan requests with a reason
-The system SHALL allow the head of the registrar's office to reject a loan request that is pending a decision, and SHALL require a reason for every rejection.
+#### Scenario: Someone else tries to approve
+- **WHEN** a user who is not the head of the registrar's office tries to approve a request
+- **THEN** the system refuses the action
 
-#### Scenario: Head rejects a pending request and gives a reason
-- **WHEN** the head of the registrar's office rejects a request that is pending a decision and states the reason
-- **THEN** the system records the request as rejected together with that reason
+### Requirement: Rejections state a reason
+The system SHALL record a reason whenever a request is rejected, whether by the system or by the head of the registrar's office.
 
-#### Scenario: Head rejects a request without a reason
-- **WHEN** the head of the registrar's office tries to reject a request without stating a reason
-- **THEN** the system does not record the rejection and asks for the reason
+#### Scenario: Head rejects a request
+- **WHEN** the head of the registrar's office rejects a request
+- **THEN** the system requires a reason before saving the rejection
+- **AND** the reason is one of: insufficient information, required conditions not met, work not eligible, borrower not eligible, insufficient notice
 
-### Requirement: Only the head of the registrar's office decides on loans
-The system SHALL allow only the head of the registrar's office to approve or reject a loan request.
+#### Scenario: Rejection without reason
+- **WHEN** the head tries to reject a request without giving a reason
+- **THEN** the system does not save the rejection
 
-#### Scenario: Other staff try to decide
-- **WHEN** a member of the registrar's office staff who is not its head tries to approve or reject a request
-- **THEN** the system does not record the decision and says that only the head of the registrar's office can decide
+### Requirement: Decision stays visible
+The system SHALL show the decision, its date and its reason together with the request at any later time.
 
-### Requirement: Only pending requests can be decided
-The system SHALL allow a decision only on a loan request that is pending a decision. A request that is already approved or rejected, including one rejected because it arrived late, SHALL keep its decision.
-
-#### Scenario: Decision on a request already decided
-- **WHEN** the head of the registrar's office tries to approve or reject a request that is already approved or rejected
-- **THEN** the system keeps the existing decision and says that the request has already been decided
-
-#### Scenario: Approving a request rejected for arriving late
-- **WHEN** the head of the registrar's office tries to approve a request that was rejected because it reached the museum less than thirty days before the opening
-- **THEN** the system keeps the request rejected
+#### Scenario: Consult a rejected request
+- **WHEN** a user opens a rejected request
+- **THEN** the system shows the rejection date and reason

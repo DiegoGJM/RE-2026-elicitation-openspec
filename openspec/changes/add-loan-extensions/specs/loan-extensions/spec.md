@@ -1,73 +1,49 @@
-# Spec Delta
-
-## Purpose
-
-Lets a borrowing institution keep the works of a loan longer than agreed, once and for at most three months, when the committee approves it, and keeps the loan's agreed return date up to date.
-
 ## ADDED Requirements
 
-### Requirement: Each loan has an agreed return date
-The system SHALL keep, for each approved loan, the date by which the works must be back at the museum, as recorded by staff of the registrar's office.
+### Requirement: Request an extension
+The system SHALL allow a registrar's office user to register an extension request for an approved loan, stating the new return date.
 
-#### Scenario: Recording the agreed return date
-- **WHEN** a member of the registrar's office staff records the agreed return date of an approved loan
-- **THEN** the system shows that date as the loan's agreed return date
+#### Scenario: Valid request
+- **WHEN** a user registers an extension request thirty days or more before the return date for a loan with no previous extension, asking up to three months more
+- **THEN** the system registers the request as pending the committee's decision
 
-### Requirement: Staff register extension requests
-The system SHALL allow staff of the registrar's office to register a request to extend a loan, with the new return date asked for and the date the request reached the museum.
+### Requirement: Notice period for an extension
+The system SHALL reject an extension request received fewer than thirty days before the loan's return date.
 
-#### Scenario: Registering an extension request
-- **WHEN** a member of the registrar's office staff registers an extension request for a loan with its new return date and the date it reached the museum
-- **THEN** the system records the extension request for that loan
+#### Scenario: Request too late
+- **WHEN** an extension request is received ten days before the return date
+- **THEN** the system rejects the request
+- **AND** records "insufficient notice" as the reason
 
-#### Scenario: Extension request for a loan already returned
-- **WHEN** staff try to register an extension request for a loan whose works have already been returned
-- **THEN** the system does not record it and says that the loan has ended
-
-### Requirement: An extension is at most three months
-The system SHALL refuse an extension request whose new return date is more than three months after the loan's agreed return date.
-
-#### Scenario: Extension of three months
-- **WHEN** staff register an extension request whose new return date is exactly three months after the agreed return date
-- **THEN** the system records the request
-
-#### Scenario: Extension longer than three months
-- **WHEN** staff try to register an extension request whose new return date is more than three months after the agreed return date
-- **THEN** the system does not record it and says that an extension cannot be longer than three months
-
-#### Scenario: New return date not later than the agreed one
-- **WHEN** staff try to register an extension request whose new return date is on or before the agreed return date
-- **THEN** the system does not record it and says that the new return date must be later than the agreed one
-
-### Requirement: A loan can be extended only once
-The system SHALL refuse an extension request for a loan that has already been extended.
+### Requirement: One extension per loan
+The system SHALL allow at most one extension for each loan.
 
 #### Scenario: Second extension
-- **WHEN** staff try to register an extension request for a loan whose return date has already been extended
-- **THEN** the system does not record it and says that the loan has already been extended once
+- **WHEN** a user registers an extension request for a loan that has already been extended
+- **THEN** the system rejects the request
+- **AND** records "loan already extended" as the reason
 
-### Requirement: Late extension requests are rejected
-The system SHALL reject an extension request that reached the museum less than thirty days before the loan's agreed return date, and SHALL record that it was rejected because it arrived late. A request that arrived thirty or more days before SHALL be left pending the committee's decision.
+### Requirement: Maximum length of an extension
+The system SHALL reject an extension that moves the return date more than three months after the original return date.
 
-#### Scenario: Extension request received in time
-- **WHEN** staff register an extension request that reached the museum 30 days before the agreed return date
-- **THEN** the system records it as pending the committee's decision
+#### Scenario: Three months
+- **WHEN** a request asks for a return date exactly three months after the original one
+- **THEN** the system accepts the request for the committee's decision
 
-#### Scenario: Extension request received too late
-- **WHEN** staff register an extension request that reached the museum 29 days before the agreed return date
-- **THEN** the system records it as rejected and records that it arrived less than thirty days before the return date
+#### Scenario: More than three months
+- **WHEN** a request asks for a return date four months after the original one
+- **THEN** the system rejects the request
+- **AND** records "extension too long" as the reason
 
-### Requirement: The committee decides on extension requests
-The system SHALL allow staff of the registrar's office to record the committee's approval or rejection of a pending extension request. An approved extension SHALL make the new return date the loan's agreed return date.
+### Requirement: Committee decision
+The system SHALL require the committee's approval for an extension and SHALL record its decision and the date.
 
-#### Scenario: Committee approves an extension
-- **WHEN** staff record that the committee approved a pending extension request
-- **THEN** the system records the request as approved and the loan's agreed return date becomes the new return date of the request
+#### Scenario: Committee approves
+- **WHEN** a user records the committee's approval of a pending extension
+- **THEN** the system sets the new return date in the loan
+- **AND** adds the extension to the history of the loan
 
-#### Scenario: Committee rejects an extension
-- **WHEN** staff record that the committee rejected a pending extension request
-- **THEN** the system records the request as rejected and the loan's agreed return date does not change
-
-#### Scenario: Deciding on an extension request already decided
-- **WHEN** staff try to record a decision of the committee on an extension request that is already approved or rejected
-- **THEN** the system keeps the existing decision and says that the request has already been decided
+#### Scenario: Committee rejects
+- **WHEN** a user records the committee's rejection of a pending extension
+- **THEN** the system keeps the original return date
+- **AND** records the decision date

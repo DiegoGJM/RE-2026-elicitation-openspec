@@ -1,28 +1,35 @@
-# Proposal
-
 ## Why
 
-A work can come back from a loan in worse condition than it left. The museum needs to check every returned work against its condition before departure, hold the borrower to reporting damage quickly, and keep track of who restores a damaged work and which insurer pays for it.
+When a work comes back, the conservator checks it against the earlier condition report, and damage has to be reported quickly and paid for by the borrower's insurer. These steps are tracked by email today, and mistakes with dates and insurance could lead to damaged or lost works and harm the museum's reputation.
 
 ## What Changes
 
-- When a work comes back, the conservator compares it with the condition report made before it left. The conservator records the result: no change, or the damage found.
-- The borrower must report any damage within twenty-four hours. The system records when the damage was discovered and when it was reported, and marks reports that came later than that.
-- For each damaged work, the system records the restorer chosen by the borrower and the borrower's insurer, who pays for the restoration.
+- Register the return of a work and the conservator's comparison with the condition report made before it left.
+- Register damage reports from the borrower and their timing.
+- Record who restores a damaged work and which insurer pays.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `loan-return-inspection`: the conservator's comparison of each returned work with its condition report before departure.
-- `loan-damage`: damage reports from the borrower, the twenty-four-hour limit, and the restoration of damaged works paid by the borrower's insurer.
+- `loan-return`: return of a work, check by the conservator, and damage handling.
 
 ### Modified Capabilities
 
-None. This change builds on `loan-documents` and `loan-history` of the change `add-loan-documents-and-history`, which is not archived yet; it adds requirements and does not change theirs.
+None.
 
 ## Impact
 
-- A new system with no code yet. Depends on `add-loan-documents-and-history` (condition reports and return dates).
-- Users: the conservator is a new user, who inspects returned works. Staff of the registrar's office record damage reports and restorations.
-- Several points of the statement can be read in more than one way, and one of them (the borrower choosing the restorer) is unusual enough to check. `design.md` records how this change reads each one (decisions D1 to D6); they should be confirmed with the head of the registrar's office.
+Builds on `add-loan-documents-and-history`, which provides the condition report and the history.
+
+## Assumptions
+
+- The twenty-four hours for reporting damage start when the borrower first notices it. The client did not say from when they are counted.
+- The conservator's result is stored as a return inspection, separate from the loan documents that only registrars can change.
+
+## Open Questions
+
+- From which moment are the twenty-four hours counted, and what happens when the borrower reports damage later?
+- Does the museum have to approve the restorer the borrower chooses?
+- What does the museum do when the returned work does not match the report, besides asking for damage reports?
+- Can the conservator record the result in the system, given that non-registrars cannot change loan documents?

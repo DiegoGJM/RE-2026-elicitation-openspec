@@ -1,67 +1,57 @@
-# Spec Delta
-
-## Purpose
-
-Lets the registrar's office record the requests that other institutions send to borrow works of the museum's collection, and turn away those that arrive too late for the exhibition.
-
 ## ADDED Requirements
 
-### Requirement: Registrar staff register loan requests
-The system SHALL allow staff of the registrar's office to register a loan request. Each request SHALL record the requesting institution, the requested works, the exhibition's opening date, and the date the request reached the museum.
+### Requirement: Register a loan request
+The system SHALL allow a registrar's office user to register a loan request containing the barcode of the work, the borrower's name, the name of the exhibition, the dates of the loan including the exhibition opening date, and the borrower's contact information.
 
-#### Scenario: Staff register a complete request
-- **WHEN** a member of the registrar's office staff registers a request with the requesting institution, at least one requested work, the exhibition's opening date and the date the request reached the museum
-- **THEN** the system records the request with all of those details
+#### Scenario: Complete request
+- **WHEN** a registrar's office user submits a request with all required fields
+- **THEN** the system registers the request as received
+- **AND** records the date on which it was received
 
-#### Scenario: Request with no works is refused
-- **WHEN** a member of the registrar's office staff tries to register a request that names no work
-- **THEN** the system does not register it and says that at least one work is needed
+#### Scenario: Missing field
+- **WHEN** a registrar's office user submits a request without one of the required fields
+- **THEN** the system does not register the request
+- **AND** tells the user which fields are missing
 
-#### Scenario: Request with missing dates is refused
-- **WHEN** a member of the registrar's office staff tries to register a request without the exhibition's opening date or without the date the request reached the museum
-- **THEN** the system does not register it and says which date is missing
+### Requirement: Never lose a request
+The system SHALL keep every registered request, with its received date, so that it can be found later by borrower, work barcode, exhibition or status.
 
-### Requirement: Requesting institutions are museums, foundations or public institutions
-The system SHALL accept a loan request only from a museum, a foundation or a public institution, and SHALL record which of these three kinds the requesting institution is.
+#### Scenario: Find an old request
+- **WHEN** a user searches for the requests of a borrower
+- **THEN** the system lists every request registered for that borrower, whatever its status
 
-#### Scenario: Request from an accepted kind of institution
-- **WHEN** staff register a request from an institution recorded as a museum, a foundation or a public institution
-- **THEN** the system registers the request
+### Requirement: Eligible borrowers
+The system SHALL accept loan requests only from museums, foundations and public institutions.
 
-#### Scenario: Request from another kind of requester
-- **WHEN** staff try to register a request from a requester that is not a museum, a foundation or a public institution
-- **THEN** the system does not register it and says which kinds of institution may request a loan
+#### Scenario: Eligible borrower
+- **WHEN** a request is registered for a foundation
+- **THEN** the system accepts the request for review
 
-### Requirement: Requested works are paintings, sculptures, drawings or installations of the collection
-The system SHALL allow a loan request to include only works of the museum's collection that are paintings, sculptures, drawings or installations.
+#### Scenario: Ineligible borrower
+- **WHEN** a request is registered for a private individual
+- **THEN** the system rejects the request
+- **AND** records "borrower not eligible" as the reason
 
-#### Scenario: Request for works of an accepted type
-- **WHEN** staff register a request for works of the collection that are paintings, sculptures, drawings or installations
-- **THEN** the system registers the request with those works
+### Requirement: Eligible works
+The system SHALL accept requests only for paintings, sculptures, drawings and installations that belong to the museum's own collection.
 
-#### Scenario: Work of another type
-- **WHEN** staff try to add to a request a work of the collection that is not a painting, a sculpture, a drawing or an installation
-- **THEN** the system does not add the work and says that it cannot be lent
+#### Scenario: Eligible work
+- **WHEN** a request is registered for a sculpture of the museum's collection
+- **THEN** the system accepts the request for review
 
-#### Scenario: Work not in the collection
-- **WHEN** staff try to add to a request a work that is not part of the museum's collection
-- **THEN** the system does not add the work and says that it is not in the collection
+#### Scenario: Ineligible work
+- **WHEN** a request is registered for a work that is not of one of the four types or is not in the museum's collection
+- **THEN** the system rejects the request
+- **AND** records "work not eligible" as the reason
 
-### Requirement: Late requests are rejected
-The system SHALL reject a loan request that reached the museum less than thirty days before the exhibition opens, and SHALL record that it was rejected because it arrived late. A request that arrived thirty or more days before the opening SHALL be left pending a decision.
+### Requirement: Minimum notice before the opening
+The system SHALL reject a request that reaches the museum fewer than thirty days before the opening of the exhibition at the borrowing museum.
 
-#### Scenario: Request received in time
-- **WHEN** staff register a request that reached the museum 45 days before the exhibition opens
-- **THEN** the system registers it as pending a decision by the head of the registrar's office
+#### Scenario: Request exactly thirty days before the opening
+- **WHEN** a request is received thirty days before the exhibition opens
+- **THEN** the system accepts the request for review
 
-#### Scenario: Request received exactly thirty days before the opening
-- **WHEN** staff register a request that reached the museum exactly 30 days before the exhibition opens
-- **THEN** the system registers it as pending a decision by the head of the registrar's office
-
-#### Scenario: Request received too late
-- **WHEN** staff register a request that reached the museum 29 days before the exhibition opens
-- **THEN** the system registers it as rejected and records that it arrived less than thirty days before the opening
-
-#### Scenario: Request received after the opening
-- **WHEN** staff register a request that reached the museum after the exhibition's opening date
-- **THEN** the system registers it as rejected and records that it arrived less than thirty days before the opening
+#### Scenario: Request too late
+- **WHEN** a request is received twenty-nine days before the exhibition opens
+- **THEN** the system rejects the request
+- **AND** records "insufficient notice" as the reason

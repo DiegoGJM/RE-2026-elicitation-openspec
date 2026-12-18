@@ -1,51 +1,41 @@
-# Spec Delta
-
-## Purpose
-
-Makes sure that every work coming back from a loan is checked by the conservator against its condition before it left, so that any damage suffered during the loan is found and recorded.
-
 ## ADDED Requirements
 
-### Requirement: The conservator inspects each returned work
-The system SHALL allow the conservator to record, for each work of a returned loan, the result of comparing it with the condition report made before it left: either no change, or a description of the damage found.
+### Requirement: Register the return of a work
+The system SHALL allow a registrar's office user to register the return of a work, with the date it came back.
 
-#### Scenario: Work returned in the same condition
-- **WHEN** the conservator records that a returned work shows no change from its condition report before departure
-- **THEN** the system records the inspection of that work as "no change", with its date and the conservator who made it
+#### Scenario: Work returned
+- **WHEN** a user registers the return of a work that is on loan
+- **THEN** the system records the return date in the history of the loan
+- **AND** shows the work as in the museum
 
-#### Scenario: Work returned with damage
-- **WHEN** the conservator records that a returned work shows damage and describes it
-- **THEN** the system records the inspection of that work as "damaged", with the description, its date and the conservator who made it
+### Requirement: Conservator's check against the earlier report
+The system SHALL allow the conservator to record, for each returned work, the result of comparing it with the condition report made before it left.
 
-#### Scenario: Damage recorded without description
-- **WHEN** the conservator tries to record that a returned work is damaged without describing the damage
-- **THEN** the system does not record the inspection and asks for the description
+#### Scenario: Work matches the report
+- **WHEN** the conservator records that the returned work matches the report
+- **THEN** the system stores the result and the date with the loan
 
-### Requirement: The inspection shows the condition report before departure
-The system SHALL show the conservator the condition report made before the work left when the conservator inspects a returned work.
+#### Scenario: Work differs from the report
+- **WHEN** the conservator records that the returned work differs from the report
+- **THEN** the system stores the differences and the date with the loan
+- **AND** shows the loan as having a possible damage
 
-#### Scenario: Opening the inspection of a returned work
-- **WHEN** the conservator starts the inspection of a returned work
-- **THEN** the system shows the condition report made before that work left
+### Requirement: Damage report within twenty-four hours
+The system SHALL record each damage report from the borrower with the date and time it was received, and SHALL show whether it was received within twenty-four hours of the borrower noticing the damage.
 
-#### Scenario: No condition report before departure
-- **WHEN** the conservator starts the inspection of a returned work for which no condition report before departure exists
-- **THEN** the system says that there is no condition report to compare with, and still lets the conservator record the inspection
+#### Scenario: On time
+- **WHEN** a damage report is recorded that the borrower made within twenty-four hours of noticing the damage
+- **THEN** the system stores it with the loan
+- **AND** marks it as on time
 
-### Requirement: Only returned works are inspected, only by the conservator
-The system SHALL allow an inspection only for a work whose loan has a return date, and only by the conservator.
+#### Scenario: Late
+- **WHEN** a damage report is recorded that the borrower made more than twenty-four hours after noticing the damage
+- **THEN** the system stores it with the loan
+- **AND** marks it as late
 
-#### Scenario: Inspecting a work not yet returned
-- **WHEN** the conservator tries to inspect a work whose loan has no return date
-- **THEN** the system does not record the inspection and says that the work has not been returned
+### Requirement: Restoration of a damaged work
+The system SHALL record who restores a damaged work, as chosen by the borrower, and which insurer pays for it, namely the borrower's insurer.
 
-#### Scenario: Someone else tries to inspect
-- **WHEN** someone who is not the conservator tries to record the inspection of a returned work
-- **THEN** the system does not record it and says that only the conservator can inspect returned works
-
-### Requirement: The museum can see which returned works are not yet inspected
-The system SHALL show the returned works that have no inspection yet.
-
-#### Scenario: Listing works waiting for inspection
-- **WHEN** the conservator consults the works waiting for inspection
-- **THEN** the system lists every returned work that has no inspection, with its loan and return date
+#### Scenario: Restorer chosen
+- **WHEN** a user records the restorer chosen by the borrower for a damaged work
+- **THEN** the system stores the restorer and the borrower's insurer in the damage record
