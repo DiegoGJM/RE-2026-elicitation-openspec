@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Records the return of each lent work, the conservator's comparison with its condition report before departure, the borrower's damage reports and their twenty-four-hour limit, and the restoration of damaged works.
+Records the return of each lent work, the conservator's comparison with the loan's reference condition report, and the late fee for a work returned after its return date.
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Limits the system to staff of the registrar's office, the curators and the conservator, lets only the registrar's office create or change loan documents, and keeps every loan record from being deleted.
+Limits the system to staff of the registrar's office, the director, the curators and the conservator, never borrowers; lets only the registrar's office create or change loan documents while the others view them and record their reviews; and keeps every loan record from being deleted.
 
 ## Requirements
 

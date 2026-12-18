@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-data-import. Update Purpose after archive.
+Lets the registrar's office load the museum's past and current loans, with their dates and documents, from its paper files and spreadsheets, and keeps the imported loans like any other loan record.
 
 ## Requirements
 

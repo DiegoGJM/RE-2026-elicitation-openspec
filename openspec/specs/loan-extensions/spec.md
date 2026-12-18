@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lets a borrower keep a lent work longer, once per loan and for at most three months, when the request arrives at least thirty days before the return date and the committee approves it.
+Lets a borrower keep a lent work longer, once per loan, for at most three months and never beyond six months in total, when the committee approves it; requests can arrive at any time, and those with less than thirty days' notice are marked as late notice for the committee.
 
 ## Requirements
 
